@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Table Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px 30px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 48%;
+            padding: 8px;
+            font-size: 14px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .output {
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Number Table Generator</h2>
+
+    <input type="text" id="numberInput" placeholder="Enter a number">
+
+    <div class="btn-group">
+        <button onclick="generateTable()">Generate Table</button>
+        <button onclick="clearAll()">Clear</button>
+    </div>
+
+    <div id="errorMsg" class="error"></div>
+    <div id="output" class="output"></div>
+</div>
+
+<script>
+    function generateTable() {
+        const input = document.getElementById("numberInput").value.trim();
+        const outputDiv = document.getElementById("output");
+        const errorDiv = document.getElementById("errorMsg");
+
+        // Clear previous output and error
+        outputDiv.innerHTML = "";
+        errorDiv.innerHTML = "";
+
+        // Empty input validation
+        if (input === "") {
+            errorDiv.innerHTML = "Please enter a number.";
+            return;
+        }
+
+        // Numeric validation
+        if (isNaN(input)) {
+            errorDiv.innerHTML = "Only numeric values are allowed.";
+            return;
+        }
+
+        const number = Number(input);
+
+        // Negative number validation
+        if (number < 0) {
+            errorDiv.innerHTML = "Negative numbers are not allowed.";
+            return;
+        }
+
+        // Generate table from 1 to 10
+        for (let i = 1; i <= 10; i++) {
+            outputDiv.innerHTML += `${number} × ${i} = ${number * i}<br>`;
+        }
+    }
+
+    function clearAll() {
+        document.getElementById("numberInput").value = "";
+        document.getElementById("output").innerHTML = "";
+        document.getElementById("errorMsg").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
